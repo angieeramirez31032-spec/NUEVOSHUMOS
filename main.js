@@ -35,7 +35,7 @@
       });
     });
   }
-  ['fern2', 'fern3', 'fern4'].forEach(function (id) {
+  ['fern2', 'fern3', 'fern4', 'fern5', 'fern6', 'fern7', 'fern8', 'fern9', 'fern10', 'fern11'].forEach(function (id) {
     var c = document.getElementById(id);
     if (c) c.innerHTML = svg.innerHTML;
   });
