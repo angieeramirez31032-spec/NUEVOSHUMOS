@@ -1,0 +1,98 @@
+/* Helechos decorativos: se dibuja uno en #fern y se copia a los demás */
+(function () {
+  var svg = document.getElementById('fern');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a) {
+    var e = document.createElementNS(NS, n);
+    for (var k in a) e.setAttribute(k, a[k]);
+    svg.appendChild(e);
+    return e;
+  }
+  var P = [[150, 410], [128, 290], [150, 150], [200, 18]];
+  function B(t) {
+    var u = 1 - t;
+    return [
+      u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0],
+      u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1]
+    ];
+  }
+  el('path', { d: 'M' + P[0] + ' C' + P[1] + ' ' + P[2] + ' ' + P[3], 'stroke-width': '1.6' });
+  for (var i = 2; i <= 26; i++) {
+    var t = i / 27, p = B(t), q = B(t + .01);
+    var a = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    var len = 8 + 78 * Math.pow(1 - t, .75) * Math.sin(Math.min(1, t * 4 + .35) * 1.4);
+    [-1, 1].forEach(function (s) {
+      var ang = a + s * 1.05;
+      var tx = p[0] + Math.cos(ang) * len, ty = p[1] + Math.sin(ang) * len;
+      var mx = (p[0] + tx) / 2, my = (p[1] + ty) / 2;
+      var nx = -Math.sin(ang) * len * .2, ny = Math.cos(ang) * len * .2;
+      el('path', {
+        d: 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) +
+           ' Q' + (mx + nx).toFixed(1) + ' ' + (my + ny).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) +
+           ' Q' + (mx - nx).toFixed(1) + ' ' + (my - ny).toFixed(1) + ' ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'Z',
+        fill: 'rgba(200,166,97,.1)'
+      });
+    });
+  }
+  ['fern2', 'fern3', 'fern4'].forEach(function (id) {
+    var c = document.getElementById(id);
+    if (c) c.innerHTML = svg.innerHTML;
+  });
+})();
+
+/* Galería del producto */
+(function () {
+  var view = document.getElementById('gview');
+  if (!view) return;
+  var slides = view.querySelectorAll('.slide');
+  var n = slides.length;
+  var th = document.getElementById('gthumbs');
+  var cnt = document.getElementById('gcount');
+  var cur = 0;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+    var im = document.createElement('img');
+    im.src = s.querySelector('img').src;
+    im.alt = '';
+    b.appendChild(im);
+    b.addEventListener('click', function () { go(i); });
+    th.appendChild(b);
+  });
+
+  function mark(i) {
+    cur = i;
+    cnt.textContent = (i + 1) + ' / ' + n;
+    th.querySelectorAll('button').forEach(function (b, k) {
+      if (k === i) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    var t = th.children[i];
+    if (t) th.scrollTo({ left: t.offsetLeft - th.clientWidth / 2 + t.clientWidth / 2, behavior: 'auto' });
+  }
+  function go(i) {
+    i = (i + n) % n;
+    view.scrollTo({ left: i * view.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    mark(i);
+  }
+
+  document.getElementById('gprev').addEventListener('click', function () { go(cur - 1); });
+  document.getElementById('gnext').addEventListener('click', function () { go(cur + 1); });
+  view.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+  var timer;
+  view.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var i = Math.round(view.scrollLeft / view.clientWidth);
+      if (i !== cur) mark(i);
+    }, 60);
+  });
+  mark(0);
+})();
