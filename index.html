@@ -152,14 +152,20 @@ button{font:600 14px var(--display);letter-spacing:.1em;padding:12px 22px;cursor
 #presentaciones{position:relative;overflow:hidden;background:radial-gradient(ellipse at 6% 18%,rgba(47,90,63,.42),transparent 55%)}
 #presentaciones .wrap{position:relative;z-index:1}
 .shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:34px}
-.item{background:rgba(22,41,30,.72);border:1px solid rgba(200,166,97,.25);padding:12px 12px 18px;transition:transform .25s,border-color .25s}
-.item:hover{transform:translateY(-4px);border-color:var(--gold)}
-.pic{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e9e2d2}
-.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.item{position:relative;isolation:isolate;overflow:hidden;background:rgba(22,41,30,.72);border:1px solid rgba(200,166,97,.25);padding:12px 12px 18px;transition:transform .45s,border-color .45s,box-shadow .45s}
+.item::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#0d1a13),color-mix(in srgb,var(--c) 30%,#0d1a13));opacity:0;transition:opacity .45s}
+.item:hover::before{opacity:1}
+.item:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 24px 44px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+.hl{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 62%);opacity:0;scale:.7;transition:opacity .5s,scale .6s;pointer-events:none}
+.item:hover .hl{opacity:.85;scale:1}
+.pic{position:relative;aspect-ratio:3/4;overflow:visible;background:transparent}
+.pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .item:hover .pic img{transform:scale(1.05)}
-.tag{position:absolute;top:10px;left:10px;background:rgba(13,26,19,.88);color:var(--gold);font:500 12px var(--display);letter-spacing:.14em;padding:5px 9px}
-.item h3{margin:14px 0 4px;font-size:19px;color:var(--gold);letter-spacing:.14em}
-.item p{margin:0;font-size:17px;color:var(--muted)}
+.tag{position:absolute;z-index:3;top:10px;left:10px;background:rgba(13,26,19,.88);color:var(--gold);font:500 12px var(--display);letter-spacing:.14em;padding:5px 9px}
+.item h3{transition:transform .5s cubic-bezier(.2,.8,.2,1),letter-spacing .5s,color .4s;margin:14px 0 4px;font-size:19px;color:var(--gold);letter-spacing:.14em}
+.item:hover h3{transform:translateX(10px);color:var(--cream)}
+.item:hover p{color:var(--cream)}
+.item p{transition:color .4s;margin:0;font-size:17px;color:var(--muted)}
 
 ul{max-width:64ch;padding-left:20px}li{margin-bottom:8px}
 footer{padding:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
@@ -319,28 +325,28 @@ footer p{max-width:none;margin:0 0 6px}
       <h2>AMAZONIA, 20 CIGARRILLOS</h2>
       <p>Nueva presentación de Amazonia: 20 cigarrillos herbales artesanales por atado. Industria Argentina.</p>
       <div class="shop">
-        <article class="item">
-          <div class="pic"><img src="atado-20.jpg" width="900" height="1200" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales" loading="lazy"><span class="tag">PRÓXIMAMENTE</span></div>
+        <article class="item" style="--c:#2f5a3f">
+          <div class="pic"><img src="atado-20.jpg" width="900" height="1200" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>AMAZONIA</h3>
           <p>20 cigarrillos herbales artesanales</p>
         </article>
-        <article class="item">
-          <div class="pic"><img src="var-chocolate.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad chocolate" loading="lazy"><span class="tag">PRÓXIMAMENTE</span></div>
+        <article class="item" style="--c:#7a4a2b">
+          <div class="pic"><img src="var-chocolate.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad chocolate" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>CHOCOLATE</h3>
           <p>20 cigarrillos herbales artesanales</p>
         </article>
-        <article class="item">
-          <div class="pic"><img src="var-frutos.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad frutos del bosque" loading="lazy"><span class="tag">PRÓXIMAMENTE</span></div>
+        <article class="item" style="--c:#b8466f">
+          <div class="pic"><img src="var-frutos.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad frutos del bosque" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>FRUTOS DEL BOSQUE</h3>
           <p>20 cigarrillos herbales artesanales</p>
         </article>
-        <article class="item">
-          <div class="pic"><img src="var-menta.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad menta" loading="lazy"><span class="tag">PRÓXIMAMENTE</span></div>
+        <article class="item" style="--c:#3fae8a">
+          <div class="pic"><img src="var-menta.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad menta" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>MENTA</h3>
           <p>20 cigarrillos herbales artesanales</p>
         </article>
-        <article class="item">
-          <div class="pic"><img src="var-vainilla.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad vainilla" loading="lazy"><span class="tag">PRÓXIMAMENTE</span></div>
+        <article class="item" style="--c:#a8955a">
+          <div class="pic"><img src="var-vainilla.jpg" width="750" height="1000" alt="Atado de Amazonia, 20 cigarrillos herbales artesanales, variedad vainilla" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>VAINILLA</h3>
           <p>20 cigarrillos herbales artesanales</p>
         </article>
