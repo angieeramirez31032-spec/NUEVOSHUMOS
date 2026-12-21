@@ -87,8 +87,14 @@ section{position:relative;overflow:hidden}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 
 /* Producto */
-#producto{background:radial-gradient(ellipse at 12% 65%,rgba(47,90,63,.4),transparent 58%)}
+#producto{position:relative;overflow:hidden;background:#0d1a13}
+#producto:before{content:"";position:absolute;inset:-30px;background:url(selva.jpg) center/cover;filter:blur(6px) brightness(.55);transform:scale(1.05)}
+#producto .fern2{display:none}
 #producto .wrap{position:relative;z-index:1}
+#producto .split>div:first-child{background:rgba(13,26,19,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(200,166,97,.5);padding:44px 46px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#producto .chips li{background:rgba(200,166,97,.1);box-shadow:0 0 18px rgba(200,166,97,.25)}
+#producto .specs{max-width:none}
+#producto .specs div:last-child{border-bottom:0}
 #producto h2{font-size:48px}
 #producto .split>div:first-child>p{font-size:24px}
 #producto .gthumbs{justify-content:center}
@@ -182,6 +188,7 @@ footer p{max-width:none;margin:0 0 6px}
   h2{font-size:28px}
   .orn{justify-content:center}
   #producto h2{font-size:38px}
+  #producto .split>div:first-child{padding:28px 22px}
   .chips{justify-content:center}
   .scene .sub{font-size:14px}
   .fern2{width:200px}
@@ -266,7 +273,6 @@ footer p{max-width:none;margin:0 0 6px}
     <svg class="fern2" id="fern2" viewBox="0 0 300 420" fill="none" stroke="#c8a661" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"></svg>
     <div class="wrap split">
       <div>
-        <div class="orn" aria-hidden="true"><i></i><svg width="22" height="22" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2.4"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 46 C14 42 6 32 6 20 C18 22 24 32 26 46"/><path d="M26 46 C38 42 46 32 46 20 C34 22 28 32 26 46"/></svg><i></i></div>
         <h2>AMAZONIA</h2>
         <p>Mezcla de herbales para armar cigarrillos o fumar en pipa.</p>
         <ul class="chips">
