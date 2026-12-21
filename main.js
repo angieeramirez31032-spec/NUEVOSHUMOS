@@ -74,9 +74,24 @@
     var t = th.children[i];
     if (t) th.scrollTo({ left: t.offsetLeft - th.clientWidth / 2 + t.clientWidth / 2, behavior: 'auto' });
   }
+  /* Bucle infinito: una copia de la primera foto al final permite seguir hacia adelante sin volver atrás */
+  var clone = slides[0].cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  view.appendChild(clone);
+  function jump(x) {
+    view.style.scrollSnapType = 'none';
+    view.scrollTo({ left: x, behavior: 'auto' });
+    void view.offsetWidth;
+    view.style.scrollSnapType = '';
+  }
   function go(i) {
-    i = (i + n) % n;
-    view.scrollTo({ left: i * view.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    var w = view.clientWidth, smooth = calm ? 'auto' : 'smooth';
+    if (i >= n) { view.scrollTo({ left: n * w, behavior: smooth }); mark(0); return; }
+    if (i < 0) {
+      if (view.scrollLeft < w / 2) jump(n * w);
+      i = n - 1;
+    }
+    view.scrollTo({ left: i * w, behavior: smooth });
     mark(i);
   }
 
@@ -91,18 +106,19 @@
     clearTimeout(timer);
     timer = setTimeout(function () {
       var i = Math.round(view.scrollLeft / view.clientWidth);
+      if (i >= n) { jump(0); i = 0; }
       if (i !== cur) mark(i);
     }, 60);
   });
   mark(0);
 
-  /* Avance automático: pasa solo, se detiene al tocar o pasar el mouse y vuelve al inicio al llegar al final */
+  /* Avance automático continuo en bucle infinito */
   if (calm) return;
   var auto, paused = false;
   function start() { stop(); auto = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, 4000); }
   function stop() { clearInterval(auto); }
   var box = view.parentNode;
-  ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { box.addEventListener(e, function () { paused = true; }, { passive: true }); });
-  ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { box.addEventListener(e, function () { paused = false; start(); }, { passive: true }); });
+  /* No se detiene nunca: si el usuario toca o usa las flechas, el reloj arranca de nuevo para que no salte justo después */
+  ['click', 'touchend', 'keydown'].forEach(function (e) { box.addEventListener(e, function () { start(); }, { passive: true }); });
   start();
 })();
