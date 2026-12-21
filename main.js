@@ -95,4 +95,14 @@
     }, 60);
   });
   mark(0);
+
+  /* Avance automático: pasa solo, se detiene al tocar o pasar el mouse y vuelve al inicio al llegar al final */
+  if (calm) return;
+  var auto, paused = false;
+  function start() { stop(); auto = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, 4000); }
+  function stop() { clearInterval(auto); }
+  var box = view.parentNode;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { box.addEventListener(e, function () { paused = true; }, { passive: true }); });
+  ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { box.addEventListener(e, function () { paused = false; start(); }, { passive: true }); });
+  start();
 })();
