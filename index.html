@@ -76,7 +76,7 @@ section{position:relative;overflow:hidden}
 #producto .wrap{position:relative;z-index:1}
 #producto h2{font-size:48px}
 #producto .split>div:first-child>p{font-size:24px}
-#producto .gview{box-shadow:14px 14px 0 rgba(200,166,97,.16)}
+#producto .gthumbs{justify-content:center}
 #producto .gthumbs{margin-top:22px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none;max-width:none}
 .chips li{margin:0;border:1px solid rgba(200,166,97,.7);color:var(--gold);font:500 16px/1.2 var(--display);letter-spacing:.08em;padding:9px 16px}
@@ -85,17 +85,26 @@ section{position:relative;overflow:hidden}
 .specs dt{font:500 18px var(--display);letter-spacing:.1em;color:var(--gold)}
 .specs dd{margin:0;text-align:right}
 
+/* Cinta dorada */
+.ribbon{background:var(--gold);color:var(--night);overflow:hidden;padding:14px 0;border-bottom:0}
+.ribbon .track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.ribbon span{font:500 20px var(--display);letter-spacing:.22em;white-space:nowrap;padding-right:40px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 30px rgba(200,166,97,.18)}50%{box-shadow:0 0 70px rgba(200,166,97,.42)}}
+
 /* Galería */
 button{font:600 14px var(--display);letter-spacing:.1em;padding:12px 22px;cursor:pointer;border:1px solid var(--gold)}
 .gallery{position:relative;min-width:0}
-.gview{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1;background:var(--forest);border:1px solid rgba(200,166,97,.35)}
+.gallery{max-width:480px;margin:0 auto;padding:0}
+.gallery:before{content:"";position:absolute;left:-26px;right:-26px;top:-26px;bottom:78px;border:1px solid rgba(200,166,97,.35);border-radius:300px 300px 0 0;pointer-events:none}
+.gview{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;background:var(--forest);border:3px solid var(--gold);border-radius:240px 240px 0 0;animation:glow 5s ease-in-out infinite}
 .gview::-webkit-scrollbar{display:none}
 .gview:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;margin:0}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
 .gnav{position:absolute;top:calc(50% - 22px - 40px);width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(13,26,19,.78);color:var(--gold);font:400 26px/1 var(--body);padding:0;display:grid;place-items:center}
 .gnav.prev{left:10px}.gnav.next{right:10px}
-.gcount{position:absolute;top:10px;right:10px;background:rgba(13,26,19,.78);color:var(--cream);font:500 12px var(--display);letter-spacing:.1em;padding:4px 10px;border-radius:12px}
+.gcount{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);background:rgba(13,26,19,.78);color:var(--cream);font:500 12px var(--display);letter-spacing:.1em;padding:4px 10px;border-radius:12px}
 .gthumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
 .gthumbs button{flex:0 0 auto;width:64px;height:64px;padding:0;border:2px solid transparent;opacity:.65;background:var(--forest)}
 .gthumbs button[aria-current="true"]{border-color:var(--gold);opacity:1}
@@ -150,6 +159,7 @@ footer p{max-width:80ch}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .item,.pic img{transition:none}
+  .ribbon .track,.gview{animation:none}
   .item:hover{transform:none}
   .item:hover .pic img{transform:none}
 }
@@ -183,6 +193,8 @@ footer p{max-width:80ch}
       <p class="by">Nuevos Humos · Industria Argentina</p>
     </div>
   </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="track"><span>NO CONTIENE TABACO ✦ NO CONTIENE NICOTINA ✦ INDUSTRIA ARGENTINA ✦ ARTESANAL ✦ 50 G ✦ NO CONTIENE TABACO ✦ NO CONTIENE NICOTINA ✦ INDUSTRIA ARGENTINA ✦ ARTESANAL ✦ 50 G ✦ </span><span>NO CONTIENE TABACO ✦ NO CONTIENE NICOTINA ✦ INDUSTRIA ARGENTINA ✦ ARTESANAL ✦ 50 G ✦ NO CONTIENE TABACO ✦ NO CONTIENE NICOTINA ✦ INDUSTRIA ARGENTINA ✦ ARTESANAL ✦ 50 G ✦ </span></div></div>
 
   <section id="empresa" class="deco">
     <div class="wrap split">
