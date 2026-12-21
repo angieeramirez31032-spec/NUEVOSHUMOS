@@ -145,8 +145,30 @@ button{font:600 14px var(--display);letter-spacing:.1em;padding:12px 22px;cursor
 /* Nuestra mirada */
 #posicion{position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 35%,rgba(47,90,63,.42),transparent 60%)}
 #posicion .wrap{position:relative;z-index:1}
-#posicion .quote{border-left:3px solid var(--gold);padding-left:20px;font-size:22px;line-height:1.75;max-width:62ch}
-#posicion .val{background:rgba(22,41,30,.72);border:1px solid rgba(200,166,97,.25);border-top:2px solid var(--gold);padding:22px 22px 20px}
+#posicion .two{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+#posicion .pt{position:sticky;top:30px;padding-bottom:140px}
+#posicion h2{font-size:clamp(38px,5vw,62px);line-height:1.15;text-align:left;margin:6px 0 0}
+#posicion .script{text-align:left;margin:0}
+#posicion .uline{display:block;height:2px;width:140px;background:var(--gold);margin-top:24px}
+.gold{background:linear-gradient(90deg,#c8a661,#f6e7b4,#c8a661,#f6e7b4,#c8a661);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
+@keyframes shim{from{background-position:0 0}to{background-position:200% 0}}
+.lf{position:absolute;top:0;width:18px;height:30px;border:1.5px solid var(--gold);border-radius:100% 0;opacity:0;animation:lfall 9s linear infinite;pointer-events:none}
+@keyframes lfall{0%{transform:translateY(-40px) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(420px) rotate(300deg);opacity:0}}
+#posicion .st{background:rgba(22,41,30,.7);border:1px solid rgba(200,166,97,.3);border-left:4px solid var(--gold);padding:26px 30px;margin:0 0 20px}
+#posicion .st p{margin:0;font-size:20px;line-height:1.7}
+#posicion .st .s{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.6}
+@property --a{syntax:"<integer>";initial-value:0;inherits:true}
+@property --b{syntax:"<integer>";initial-value:0;inherits:true}
+@property --y{syntax:"<integer>";initial-value:0;inherits:true}
+.stat{--a:40;--b:45;--y:2003}
+.n1:before{counter-reset:a var(--a) b var(--b);content:counter(a) ".000 a " counter(b) ".000"}
+.n2:before{counter-reset:y var(--y);content:counter(y)}
+@keyframes cnt{from{--a:0;--b:0;--y:1900}to{--a:40;--b:45;--y:2003}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  #posicion .st{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  #posicion .stat{animation:cnt linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+}
 .stat{font:600 44px/1.1 var(--display);color:var(--gold);letter-spacing:.04em}
 
 /* Composición */
@@ -188,6 +210,9 @@ footer p{max-width:none;margin:0 0 6px}
   .script,h2{text-align:center}
   h2{font-size:28px}
   .orn{justify-content:center}
+  #posicion .two{grid-template-columns:1fr;gap:28px}
+  #posicion .pt{position:static;padding-bottom:20px}
+  #posicion .pt{text-align:center}#posicion h2,#posicion .script{text-align:center}#posicion .uline{margin:20px auto 0}
   #producto h2{font-size:38px}
   #producto .split>div:first-child{padding:28px 22px}
   .chips{justify-content:center}
@@ -198,7 +223,7 @@ footer p{max-width:none;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .item,.pic img{transition:none}
-  .ribbon .track,.gview,.rays{animation:none}
+  .ribbon .track,.gview,.rays,.lf,.gold{animation:none}
   .leaves{display:none}
   .item:hover{transform:none}
   .item:hover .pic img{transform:none}
@@ -303,23 +328,19 @@ footer p{max-width:none;margin:0 0 6px}
   </section>
 
   <section id="posicion">
-    <svg class="fern3" id="fern3" viewBox="0 0 300 420" fill="none" stroke="#c8a661" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"></svg>
-    <div class="wrap">
-      <div class="orn" aria-hidden="true"><i></i><svg width="22" height="22" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2.4"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 46 C14 42 6 32 6 20 C18 22 24 32 26 46"/><path d="M26 46 C38 42 46 32 46 20 C34 22 28 32 26 46"/></svg><i></i></div>
-      <p class="script">Nuestra mirada</p>
-      <h2>MÁS ALLÁ DEL TABACO</h2>
-      <p class="quote">Los cigarrillos herbales AMAZONIA tienen como fin ofrecer un producto alternativo y de reemplazo de productos elaborados con tabaco, los cuales son adictivos y cancerígenos. Además han producido una epidemia global en función del lucro obtenido por los grandes productores.</p>
-      <div class="values" style="margin-top:28px">
-        <div class="val">
-          <div class="stat">40.000 a 45.000</div>
-          <p style="margin-top:8px">Personas que se estima que mueren por año en Argentina por el consumo de tabaco, según estimaciones oficiales y académicas.</p>
-        </div>
-        <div class="val">
-          <div class="stat">2003</div>
-          <p style="margin-top:8px">Año en que Argentina firmó el Convenio Marco de la OMS para el Control del Tabaco.</p>
-        </div>
+    <div class="wrap two">
+      <div class="pt">
+        <i class="lf" style="left:8%;animation-delay:-0s;animation-duration:9s"></i><i class="lf" style="left:30%;animation-delay:-3s;animation-duration:11s"></i><i class="lf" style="left:55%;animation-delay:-6s;animation-duration:8s"></i><i class="lf" style="left:78%;animation-delay:-2s;animation-duration:10s"></i><i class="lf" style="left:92%;animation-delay:-7s;animation-duration:12s"></i>
+        <p class="script">Nuestra mirada</p>
+        <h2 class="gold">MÁS ALLÁ<br>DEL TABACO</h2>
+        <i class="uline"></i>
       </div>
-      <p class="quote" style="margin-top:32px">Nuestros cigarrillos herbales están compuestos en su totalidad por hierbas, sin tabaco: hierbas que han sido utilizadas como curativas desde hace miles de años por diferentes civilizaciones.</p>
+      <div class="pc">
+        <div class="st"><p>Los cigarrillos herbales AMAZONIA tienen como fin ofrecer un producto alternativo y de reemplazo de productos elaborados con tabaco, los cuales son adictivos y cancerígenos. Además han producido una epidemia global en función del lucro obtenido por los grandes productores.</p></div>
+        <div class="st"><div class="stat n1" aria-label="40.000 a 45.000"></div><p class="s">Personas que se estima que mueren por año en Argentina por el consumo de tabaco, según estimaciones oficiales y académicas.</p></div>
+        <div class="st"><div class="stat n2" aria-label="2003"></div><p class="s">Año en que Argentina firmó el Convenio Marco de la OMS para el Control del Tabaco.</p></div>
+        <div class="st"><p>Nuestros cigarrillos herbales están compuestos en su totalidad por hierbas, sin tabaco: hierbas que han sido utilizadas como curativas desde hace miles de años por diferentes civilizaciones.</p></div>
+      </div>
     </div>
   </section>
 
