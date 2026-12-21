@@ -84,16 +84,36 @@
     void view.offsetWidth;
     view.style.scrollSnapType = '';
   }
+  var wrapping = false;
+  function finishWrap() { if (wrapping) { jump(0); wrapping = false; } }
   function go(i) {
+    if (wrapping) return;
     var w = view.clientWidth, smooth = calm ? 'auto' : 'smooth';
-    if (i >= n) { view.scrollTo({ left: n * w, behavior: smooth }); mark(0); return; }
+    if (i >= n) {
+      wrapping = true;
+      view.scrollTo({ left: n * w, behavior: smooth });
+      mark(0);
+      setTimeout(finishWrap, calm ? 50 : 900);
+      return;
+    }
     if (i < 0) {
-      if (view.scrollLeft < w / 2) jump(n * w);
       i = n - 1;
+      wrapping = true;
+      jump(n * w);
+      requestAnimationFrame(function () {
+        view.scrollTo({ left: i * w, behavior: smooth });
+        mark(i);
+        setTimeout(function () { wrapping = false; }, calm ? 50 : 700);
+      });
+      return;
     }
     view.scrollTo({ left: i * w, behavior: smooth });
     mark(i);
   }
+  /* Red de seguridad: si por cualquier motivo la galería queda en la copia final, vuelve al inicio */
+  setInterval(function () {
+    if (!wrapping && view.scrollLeft > (n - 1) * view.clientWidth + view.clientWidth * 0.98) { jump(0); mark(0); }
+  }, 1000);
 
   document.getElementById('gprev').addEventListener('click', function () { go(cur - 1); });
   document.getElementById('gnext').addEventListener('click', function () { go(cur + 1); });
@@ -106,7 +126,8 @@
     clearTimeout(timer);
     timer = setTimeout(function () {
       var i = Math.round(view.scrollLeft / view.clientWidth);
-      if (i >= n) { jump(0); i = 0; }
+      if (i >= n && !wrapping) { jump(0); i = 0; }
+      if (i >= n) return;
       if (i !== cur) mark(i);
     }, 60);
   });
