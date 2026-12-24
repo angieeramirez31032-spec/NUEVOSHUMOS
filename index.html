@@ -240,8 +240,10 @@ footer p{max-width:none;margin:0 0 6px}
 #submarcas .tx .script{text-align:left;margin:0;font-size:46px;line-height:1.1}
 #submarcas .tx p{max-width:none;font-size:20px;color:var(--muted)}
 #submarcas .chp{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
-#submarcas .chp span{border:1px solid var(--gold);color:var(--gold);font:500 15px var(--display);letter-spacing:.14em;padding:10px 18px;animation:smsl 4s ease-in-out infinite}
-#submarcas .chp span:nth-child(2){animation-delay:-2s}
+#submarcas .chp a{border:1px solid var(--gold);color:var(--gold);font:500 15px var(--display);letter-spacing:.14em;padding:10px 18px;text-decoration:none;cursor:pointer;animation:smsl 4s ease-in-out infinite;transition:background .3s,color .3s}
+#submarcas .chp a:nth-child(2){animation-delay:-2s}
+#submarcas .chp a:hover,#submarcas .chp a:focus-visible{background:var(--gold);color:var(--night);animation-play-state:paused}
+#tibet,#ikigai{scroll-margin-top:150px}
 #submarcas .rb{position:absolute;z-index:4;right:-70px;top:60px;width:340px;transform:rotate(35deg);background:var(--gold);color:var(--night);text-align:center;font:600 15px var(--display);letter-spacing:.3em;padding:8px 0}
 @keyframes smkb{from{transform:scale(1)}to{transform:scale(1.18) translateX(-2%)}}
 @keyframes smsl{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
@@ -266,7 +268,7 @@ footer p{max-width:none;margin:0 0 6px}
 #fichas .item h3{font-size:24px}
 @media (max-width:680px){#fichas .shop2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
-  #submarcas .bg,#submarcas .chp span{animation:none}
+  #submarcas .bg,#submarcas .chp a{animation:none}
   html{scroll-behavior:auto}
   .item,.pic img{transition:none}
   .ribbon .track,.gview,.rays,.lf,.gold,.scene img.bg,.scene h1,.scene .sub,.scene .by,.scene .glow{animation:none}
@@ -399,7 +401,7 @@ footer p{max-width:none;margin:0 0 6px}
       <p class="script">Nuevas marcas</p>
       <h2 id="sm-t" class="gold">TIBET E IKIGAI</h2>
       <p>Mezcla para armar cigarrillos herbales y 20 cigarrillos herbales. No contienen tabaco ni nicotina.</p>
-      <div class="chp"><span>TIBET</span><span>IKIGAI</span></div>
+      <div class="chp"><a href="#tibet">TIBET</a><a href="#ikigai">IKIGAI</a></div>
     </div>
   </section>
 
@@ -408,12 +410,12 @@ footer p{max-width:none;margin:0 0 6px}
       <div class="orn" aria-hidden="true"><i></i><svg width="22" height="22" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2.4"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 46 C14 42 6 32 6 20 C18 22 24 32 26 46"/><path d="M26 46 C38 42 46 32 46 20 C34 22 28 32 26 46"/></svg><i></i></div>
       <h2>TIBET E IKIGAI</h2>
       <div class="shop2">
-        <article class="item" style="--c:#a63a32">
+        <article class="item" id="tibet" style="--c:#a63a32">
           <div class="pic"><img src="tibet-frente-dorso.jpg" width="1100" height="962" alt="Atado de Tibet, mezcla para armar cigarrillos herbales: frente y dorso" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>TIBET</h3>
           <p>Mezcla para armar cigarrillos herbales</p>
         </article>
-        <article class="item" style="--c:#4a4a52">
+        <article class="item" id="ikigai" style="--c:#4a4a52">
           <div class="pic"><img src="ikigai-frente-dorso.jpg" width="1100" height="962" alt="Atado de Ikigai, 20 cigarrillos herbales: frente y dorso" loading="lazy"><span class="tag">PRÓXIMAMENTE</span><div class="hl" aria-hidden="true"></div></div>
           <h3>IKIGAI</h3>
           <p>20 cigarrillos herbales</p>
