@@ -187,3 +187,18 @@
   }, { threshold: 0.6 });
   items.forEach(function (it) { io.observe(it.el); });
 })();
+
+
+/* "Quiénes somos": se escribe al entrar en pantalla */
+(function () {
+  var el = document.querySelector('.hand');
+  if (!el || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.classList.add('wait');
+  new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (e.isIntersecting) { el.classList.remove('wait'); void el.offsetWidth; el.classList.add('go'); }
+      else { el.classList.remove('go'); el.classList.add('wait'); }
+    });
+  }, { threshold: 0, rootMargin: '-25% 0px -25% 0px' }).observe(el.parentNode);
+})();

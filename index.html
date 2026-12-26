@@ -283,7 +283,14 @@ footer p{max-width:none;margin:0 0 6px}
 .val .sun{transform-origin:30px 30px;animation:icsp 24s linear infinite}
 .val .lf1{transform-origin:30px 52px;animation:icsw 5s ease-in-out infinite}
 .val .dr{animation:icdr 3s ease-in infinite}
+
+/* Título "Quiénes somos": se escribe de izquierda a derecha y brilla */
+.hand{display:inline-block;padding-right:.15em}
+.hand.wait{clip-path:inset(-10% 100% -20% -2%)}
+.hand.go{animation:shim 6s linear infinite,wipe 2.4s cubic-bezier(.45,.05,.25,1) both}
+@keyframes wipe{from{clip-path:inset(-10% 100% -20% -2%)}to{clip-path:inset(-10% -2% -20% -2%)}}
 @media (prefers-reduced-motion:reduce){
+  .hand.wait{clip-path:none}.hand.go{animation:none}
   .val .sp1,.val .ov,.val .sun,.val .lf1,.val .dr{animation:none}
   #submarcas .bg,#submarcas .chp a,#fichas .item,#fichas .pic::after{animation:none}
   html{scroll-behavior:auto}
@@ -333,7 +340,7 @@ footer p{max-width:none;margin:0 0 6px}
     <div class="wrap split">
       <div>
         <div class="orn" aria-hidden="true"><i></i><svg width="22" height="22" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2.4"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 46 C14 42 6 32 6 20 C18 22 24 32 26 46"/><path d="M26 46 C38 42 46 32 46 20 C34 22 28 32 26 46"/></svg><i></i></div>
-        <p class="script">Quiénes somos</p>
+        <p class="script gold hand">Quiénes somos</p>
         <h2>NUEVOS HUMOS</h2>
         <p>Nuevos Humos es una empresa argentina que elabora mezclas de hierbas para fumar de forma artesanal, con más trabajo de personas que de maquinaria.</p>
         <p>En la fabricación y el etiquetado buscamos el menor impacto negativo sobre el medioambiente, reduciendo o eliminando los procesos altamente contaminantes.</p>
