@@ -270,7 +270,21 @@ footer p{max-width:none;margin:0 0 6px}
 #fichas .pic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 35%,rgba(255,235,180,.5) 48%,rgba(160,220,255,.32) 52%,transparent 65%);background-size:260% 100%;animation:holo 4.5s ease-in-out infinite}
 #fichas .item:nth-child(2) .pic::after{animation-delay:-2s}
 @media (max-width:680px){#fichas .shop2{grid-template-columns:1fr}}
+
+/* Íconos animados de valores */
+.val .ic{display:block;margin-bottom:6px;overflow:visible;transition:filter .4s}
+.val:hover .ic{filter:drop-shadow(0 0 10px rgba(200,166,97,.7))}
+@keyframes icsp{to{transform:rotate(360deg)}}
+@keyframes icov{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes icsw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes icdr{0%{transform:translateY(-10px);opacity:0}30%{opacity:.9}100%{transform:translateY(8px);opacity:0}}
+.val .sp1{transform-origin:30px 30px;animation:icsp 14s linear infinite}
+.val .ov{transform-origin:30px 30px;animation:icov 4s ease-in-out infinite}
+.val .sun{transform-origin:30px 30px;animation:icsp 24s linear infinite}
+.val .lf1{transform-origin:30px 52px;animation:icsw 5s ease-in-out infinite}
+.val .dr{animation:icdr 3s ease-in infinite}
 @media (prefers-reduced-motion:reduce){
+  .val .sp1,.val .ov,.val .sun,.val .lf1,.val .dr{animation:none}
   #submarcas .bg,#submarcas .chp a,#fichas .item,#fichas .pic::after{animation:none}
   html{scroll-behavior:auto}
   .item,.pic img{transition:none}
@@ -330,17 +344,17 @@ footer p{max-width:none;margin:0 0 6px}
     </div>
     <div class="wrap values">
       <div class="val">
-        <svg width="26" height="26" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2" aria-hidden="true"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 14 L26 44"/></svg>
+        <svg class="ic" viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><circle cx="30" cy="30" r="20" fill="none" stroke="#c8a661" stroke-width="1.4" stroke-dasharray="4 5" class="sp1"/><path d="M12 30c10-14 26-14 36 0c-10 14-26 14-36 0z" fill="none" stroke="#c8a661" stroke-width="1.4" class="ov"/><circle cx="30" cy="30" r="4" fill="#c8a661"/></svg>
         <h3>ARTESANAL</h3>
         <p>Más trabajo de personas que de maquinaria en cada etapa de la elaboración.</p>
       </div>
       <div class="val">
-        <svg width="26" height="26" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2" aria-hidden="true"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 14 L26 44"/></svg>
+        <svg class="ic" viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><g class="sun"><circle cx="30" cy="30" r="9" fill="none" stroke="#c8a661" stroke-width="1.6"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(0.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(22.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(45.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(67.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(90.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(112.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(135.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(157.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(180.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(202.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(225.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(247.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(270.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(292.5 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(315.0 30 30)"/><path d="M30 6V16" stroke="#c8a661" stroke-width="1.4" transform="rotate(337.5 30 30)"/></g></svg>
         <h3>INDUSTRIA ARGENTINA</h3>
         <p>Elaborada en el país por un equipo local.</p>
       </div>
       <div class="val">
-        <svg width="26" height="26" viewBox="0 0 52 52" fill="none" stroke="#c8a661" stroke-width="2" aria-hidden="true"><path d="M26 46 C16 36 16 18 26 6 C36 18 36 36 26 46 Z"/><path d="M26 14 L26 44"/></svg>
+        <svg class="ic" viewBox="0 0 60 60" width="56" height="56" aria-hidden="true"><path class="lf1" d="M30 52C14 42 14 20 30 6C46 20 46 42 30 52Z" fill="none" stroke="#c8a661" stroke-width="1.5"/><path d="M30 12V50" stroke="#c8a661" stroke-width="1.2"/><path class="dr" d="M30 56c-3-4-5-6-5-8a5 5 0 0 1 10 0c0 2-2 4-5 8z" fill="#c8a661" opacity=".8"/></svg>
         <h3>CUIDADO DEL AMBIENTE</h3>
         <p>Buscamos reducir los procesos más contaminantes en la elaboración y el etiquetado.</p>
       </div>
