@@ -266,9 +266,12 @@ footer p{max-width:none;margin:0 0 6px}
 #fichas .item{animation:flt 6s ease-in-out infinite}
 #fichas .item:nth-child(2){animation-delay:-3s}
 #fichas .item:hover{animation-play-state:paused}
+@keyframes holo{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
+#fichas .pic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 35%,rgba(255,235,180,.5) 48%,rgba(160,220,255,.32) 52%,transparent 65%);background-size:260% 100%;animation:holo 4.5s ease-in-out infinite}
+#fichas .item:nth-child(2) .pic::after{animation-delay:-2s}
 @media (max-width:680px){#fichas .shop2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
-  #submarcas .bg,#submarcas .chp a,#fichas .item{animation:none}
+  #submarcas .bg,#submarcas .chp a,#fichas .item,#fichas .pic::after{animation:none}
   html{scroll-behavior:auto}
   .item,.pic img{transition:none}
   .ribbon .track,.gview,.rays,.lf,.gold,.scene img.bg,.scene h1,.scene .sub,.scene .by,.scene .glow{animation:none}
