@@ -167,19 +167,11 @@ button{font:600 14px var(--display);letter-spacing:.1em;padding:12px 22px;cursor
 #posicion .st{background:rgba(22,41,30,.7);border:1px solid rgba(200,166,97,.3);border-left:4px solid var(--gold);padding:26px 30px;margin:0 0 20px}
 #posicion .st p{margin:0;font-size:20px;line-height:1.7}
 #posicion .st .s{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.6}
-@property --a{syntax:"<integer>";initial-value:0;inherits:true}
-@property --b{syntax:"<integer>";initial-value:0;inherits:true}
-@property --y{syntax:"<integer>";initial-value:0;inherits:true}
-.stat{--a:40;--b:45;--y:2003}
-.n1:before{counter-reset:a var(--a) b var(--b);content:counter(a) ".000 a " counter(b) ".000"}
-.n2:before{counter-reset:y var(--y);content:counter(y)}
-@keyframes cnt{from{--a:0;--b:0;--y:1900}to{--a:40;--b:45;--y:2003}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){
   #posicion .st{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-  #posicion .stat{animation:cnt linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
 }
-.stat{font:600 44px/1.1 var(--display);color:var(--gold);letter-spacing:.04em}
+.stat{font:600 44px/1.1 var(--display);color:var(--gold);letter-spacing:.04em;font-variant-numeric:lining-nums tabular-nums}
 
 /* Composición */
 .herbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
@@ -391,8 +383,8 @@ footer p{max-width:none;margin:0 0 6px}
       </div>
       <div class="pc">
         <div class="st"><p>Los cigarrillos herbales AMAZONIA tienen como fin ofrecer un producto alternativo y de reemplazo de productos elaborados con tabaco, los cuales son adictivos y cancerígenos. Además han producido una epidemia global en función del lucro obtenido por los grandes productores.</p></div>
-        <div class="st"><div class="stat n1" aria-label="40.000 a 45.000"></div><p class="s">Personas que se estima que mueren por año en Argentina por el consumo de tabaco, según estimaciones oficiales y académicas.</p></div>
-        <div class="st"><div class="stat n2" aria-label="2003"></div><p class="s">Año en que Argentina firmó el Convenio Marco de la OMS para el Control del Tabaco.</p></div>
+        <div class="st"><div class="stat n1" data-to="40000|45000" data-sep=" a " data-group="1" aria-label="40.000 a 45.000">40.000 a 45.000</div><p class="s">Personas que se estima que mueren por año en Argentina por el consumo de tabaco, según estimaciones oficiales y académicas.</p></div>
+        <div class="st"><div class="stat n2" data-from="1900" data-to="2003" aria-label="2003">2003</div><p class="s">Año en que Argentina firmó el Convenio Marco de la OMS para el Control del Tabaco.</p></div>
         <div class="st"><p>Nuestros cigarrillos herbales están compuestos en su totalidad por hierbas, sin tabaco: hierbas que han sido utilizadas como curativas desde hace miles de años por diferentes civilizaciones.</p></div>
       </div>
     </div>
